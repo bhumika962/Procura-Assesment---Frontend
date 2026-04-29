@@ -1,50 +1,84 @@
 import { useEffect, useState } from "react";
 import { getOrders } from "../services/orderService";
+import { getProducts } from "../services/productService";
+import "../styles/Orders.css";
+import { useNavigate } from "react-router-dom";
+import { FaArrowLeft } from "react-icons/fa";
+
+import { FaUser, FaPhoneAlt } from "react-icons/fa";
 
 export default function Orders() {
   const [orders, setOrders] = useState([]);
+  const [products, setProducts] = useState([]);
+  const navigate = useNavigate();
 
+  //For fetching Data
   useEffect(() => {
-    const fetchOrdersData = async () => {
-      const data = await getOrders();
-      setOrders(data || []);
+    const fetchData = async () => {
+      const orderData = await getOrders();
+      const productData = await getProducts();
+
+      setOrders(orderData || []);
+      setProducts(productData || []);
     };
-    fetchOrdersData();
+
+    fetchData();
   }, []);
 
+  // get product name from ID
+  const getProductName = (id) => {
+    const product = products.find((p) => Number(p.id) === Number(id));
+    return product ? product.name : "Item";
+  };
+
   return (
-    <div style={{ padding: "20px" }}>
-      <h2>Customer Orders</h2>
+    <div className="orders-page">
+      <div className="top-bar">
+        <button className="back-btn" onClick={() => navigate("/")}>
+          <FaArrowLeft /> Back
+        </button>
+      </div>
+      <h2 className="orders-title">Customer Orders</h2>
 
       {orders.length === 0 ? (
-        <p>No orders found</p>
+        <p className="no-orders">No orders found</p>
       ) : (
         orders.map((order) => (
-          <div key={order.id} style={styles.card}>
-            <h3>{order.customerName}</h3>
-            <p>📞 {order.phone}</p>
+          <div key={order.id} className="order-card">
 
-            <div>
-              <strong>Products:</strong>
-              {order.products.map((p, index) => (
-                <p key={index}>
-                  Product ID: {p.productId || p.id} | Qty: {p.quantity}
-                </p>
-              ))}
+            <div className="order-header">
+              <div className="customer-name">
+                <FaUser /> {order.customerName}
+              </div>
             </div>
 
-            <h4>Total: ₹{order.totalAmount}</h4>
+            <div className="phone">
+              <FaPhoneAlt /> {order.phone}
+            </div>
+
+            <div className="products">
+              <strong>Products</strong>
+
+              {order.products.map((p, index) => {
+                const id = p.productId || p.id;
+
+                return (
+                  <div key={index} className="product-item">
+                    <p>
+                      <strong>{getProductName(id)}</strong> × {p.quantity}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="total">
+              Total: ₹{order.totalAmount}
+            </div>
+
           </div>
         ))
       )}
     </div>
   );
 }
-
-const styles = {
-  card: {
-    background: "#f3d1dc",
-    padding: "15px",
-    margin: "10px 0",
-  },
-};

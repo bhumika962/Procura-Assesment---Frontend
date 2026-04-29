@@ -1,0 +1,117 @@
+.details-page {
+  padding: 20px;
+  background: #fff5f8;
+  min-height: 100vh;
+}
+
+/* Back button */
+.back-btn {
+  background: none;
+  border: none;
+  color: #ff4d6d;
+  font-weight: bold;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+/* Card */
+.details-card {
+  display: flex;
+  gap: 20px;
+  background: white;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+}
+
+/* Image */
+.details-img {
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* Info */
+.details-info {
+  flex: 1;
+}
+
+.details-info h2 {
+  margin-bottom: 10px;
+}
+
+.details-info p {
+  margin-bottom: 10px;
+  color: #555;
+}
+
+/* Buttons */
+.details-actions {
+  margin-top: 15px;
+  display: flex;
+  gap: 10px;
+}
+
+.details-actions button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 20px;
+  background: #ff758c;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.details-actions button:hover {
+  background: #ff4d6d;
+}
+
+/* Inputs */
+.edit-input {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  transition: 0.3s;
+}
+
+.edit-input:focus {
+  border-color: #ff4d6d;
+  box-shadow: 0 0 5px rgba(255, 77, 109, 0.3);
+  outline: none;
+}
+
+/* Buttons */
+.primary-btn {
+  background: #ff758c;
+  color: white;
+}
+
+.edit-btn {
+  background: #ffc107;
+  color: black;
+}
+
+.save-btn {
+  background: #28a745;
+  color: white;
+}
+
+.cancel-btn {
+  background: #6c757d;
+  color: white;
+}
+
+.details-actions button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.details-actions button:hover {
+  transform: scale(1.05);
+}
