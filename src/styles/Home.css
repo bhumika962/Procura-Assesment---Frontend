@@ -9,7 +9,10 @@
   background: #eac3d2;
   padding: 10px 20px;
 }
-
+.icon {
+  margin-right: 100px;
+  color: #ff4d6d;
+}
 .center {
   text-align: center;
 }

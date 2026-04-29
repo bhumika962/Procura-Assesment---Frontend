@@ -1,7 +1,14 @@
 .orders-page {
   padding: 20px;
   background: #fff5f8;
-  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.orders-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); 
+  gap: 20px;
 }
 
 /* Top bar */
@@ -48,6 +55,8 @@
   border-radius: 16px;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
   transition: 0.3s ease;
+  width: 95%;          
+       
 }
 
 .order-card:hover {
@@ -58,7 +67,7 @@
 /* Header */
 .order-header {
   display: flex;
-  align-items: center;
+  align-items: right;
   justify-content: space-between;
 }
 
@@ -84,6 +93,7 @@
   margin-top: 10px;
   padding-top: 10px;
   border-top: 1px solid #eee;
+   text-align: left;
 }
 
 .products strong {
@@ -96,6 +106,7 @@
   font-size: 14px;
   margin: 4px 0;
   color: #333;
+   text-align: left;
 }
 
 /* Total */
@@ -104,4 +115,5 @@
   font-weight: bold;
   color: #ff4d6d;
   font-size: 15px;
+   text-align: left;
 }

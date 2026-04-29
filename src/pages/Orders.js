@@ -19,7 +19,7 @@ export default function Orders() {
       const productData = await getProducts();
 
       setOrders(orderData || []);
-      setProducts(productData || []);
+      setProducts(productData.data || productData || []);
     };
 
     fetchData();
@@ -31,19 +31,22 @@ export default function Orders() {
     return product ? product.name : "Item";
   };
 
-  return (
-    <div className="orders-page">
-      <div className="top-bar">
-        <button className="back-btn" onClick={() => navigate("/")}>
-          <FaArrowLeft /> Back
-        </button>
-      </div>
-      <h2 className="orders-title">Customer Orders</h2>
+ return (
+  <div className="orders-page">
+    
+    <div className="top-bar">
+      <button className="back-btn" onClick={() => navigate("/")}>
+        <FaArrowLeft /> Back
+      </button>
+    </div>
 
-      {orders.length === 0 ? (
-        <p className="no-orders">No orders found</p>
-      ) : (
-        orders.map((order) => (
+    <h2 className="orders-title">Customer Orders</h2>
+
+    {orders.length === 0 ? (
+      <p className="no-orders">No orders found</p>
+    ) : (
+      <div className="orders-container">  
+        {orders.map((order) => (
           <div key={order.id} className="order-card">
 
             <div className="order-header">
@@ -77,8 +80,9 @@ export default function Orders() {
             </div>
 
           </div>
-        ))
-      )}
-    </div>
-  );
+        ))}
+      </div>
+    )}
+  </div>
+);
 }

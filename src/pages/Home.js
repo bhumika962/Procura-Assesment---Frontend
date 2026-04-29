@@ -7,6 +7,8 @@ import { getOrders } from "../services/orderService";
 import { FaPlusCircle } from "react-icons/fa";
 import { FaTrash } from "react-icons/fa";
 import { deleteProduct } from "../services/productService";
+import { FaBirthdayCake, FaPhoneAlt } from "react-icons/fa";
+import { MdCake } from "react-icons/md";
 
 export default function Home() {
   const [products, setProducts] = useState([]);
@@ -47,11 +49,13 @@ export default function Home() {
       
       {}
       <div className="navbar">
-        <div className="left-icon">🍩</div>
-
+        <div className="left-icon">
+          <MdCake className="nav-icon"
+            onClick={() => navigate("/")} />
+        </div>
         <div className="center">
           <h2>Bhumika Store</h2>
-          <p>Sweet moments, baked with love 💕</p>
+          <p>Sweet moments, baked with love</p>
         </div>
 
         <div className="right-icons">
@@ -76,12 +80,16 @@ export default function Home() {
               orders.map((order) => (
                 <div key={order.id} className="order-card">
                   <h4>{order.customerName}</h4>
-                  <p>📞 {order.phone}</p>
+                  <p>
+  <FaPhoneAlt style={{ marginRight: "6px" }} />
+  {order.phone}
+</p>
 
                   <div className="order-products">
                     {order.products.map((p, index) => (
                       <p key={index}>
-                        🧁 {p.productId || p.id} × {p.quantity}
+                        <FaBirthdayCake style={{ marginRight: "6px" }} />
+{p.productId || p.id} × {p.quantity}
                       </p>
                     ))}
                   </div>
