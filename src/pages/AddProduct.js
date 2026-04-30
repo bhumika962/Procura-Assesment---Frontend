@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import "../styles/AddProduct.css";
 import { FaArrowLeft } from "react-icons/fa";
 
-//For handling the product on website as well as db
+//For handling the product on website as well as db chnages
 export default function AddProduct() {
   const navigate = useNavigate();
 
