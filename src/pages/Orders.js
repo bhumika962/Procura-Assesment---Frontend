@@ -4,26 +4,35 @@ import { getProducts } from "../services/productService";
 import "../styles/Orders.css";
 import { useNavigate } from "react-router-dom";
 import { FaArrowLeft } from "react-icons/fa";
-
+import Footer from "../components/Footer";
+import Header from "../components/Header"
+import Loader from "../components/Loader"
 import { FaUser, FaPhoneAlt } from "react-icons/fa";
 
 export default function Orders() {
   const [orders, setOrders] = useState([]);
   const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
 
   //For fetching Data
   useEffect(() => {
-    const fetchData = async () => {
+  const fetchData = async () => {
+    try {
       const orderData = await getOrders();
       const productData = await getProducts();
 
       setOrders(orderData || []);
       setProducts(productData.data || productData || []);
-    };
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setLoading(false); 
+    }
+  };
 
-    fetchData();
-  }, []);
+  fetchData();
+}, []);
 
   // get product name from ID
   const getProductName = (id) => {
@@ -33,16 +42,14 @@ export default function Orders() {
 
  return (
   <div className="orders-page">
-    
-    <div className="top-bar">
-      <button className="back-btn" onClick={() => navigate("/")}>
-        <FaArrowLeft /> Back
-      </button>
-    </div>
-
+    <Header/>
     <h2 className="orders-title">Customer Orders</h2>
-
-    {orders.length === 0 ? (
+  
+    {loading ? (
+      <div className="loader-center">
+        <Loader />
+      </div>
+    ) : orders.length === 0 ? (
       <p className="no-orders">No orders found</p>
     ) : (
       <div className="orders-container">  
@@ -83,6 +90,7 @@ export default function Orders() {
         ))}
       </div>
     )}
+    <Footer/>
   </div>
 );
 }

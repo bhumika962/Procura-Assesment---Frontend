@@ -6,18 +6,18 @@ import "../styles/CustomerOrder.css";
 export default function CustomerOrder() {
   const { state } = useLocation();
   const navigate = useNavigate();
-
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [quantity, setQuantity] = useState(1);
 
-  // calculate total
+  // calculate total of prodcuts
   const total = state.price * quantity;
 
+  //Handling the cusotmer order
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    //validation
+    //validation for correct user data
     if (!name.trim()) return alert("Enter your name");
     if (!/^\d{10}$/.test(phone)) return alert("Phone must be 10 digits");
     if (quantity <= 0) return alert("Quantity must be greater than 0");
@@ -85,9 +85,11 @@ export default function CustomerOrder() {
           </div>
 
           <button type="submit">Place Order</button>
-          
-          
 
+          <button type="button" className="back-btn" onClick={() => navigate(-1)}>
+            Go Back
+          </button>
+          
         </form>
       </div>
     </div>

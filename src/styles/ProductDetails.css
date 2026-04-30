@@ -1,17 +1,7 @@
 .details-page {
-  padding: 20px;
+  padding: 10px;
   background: #fff5f8;
   min-height: 100vh;
-}
-
-/* Back button */
-.back-btn {
-  background: none;
-  border: none;
-  color: #ff4d6d;
-  font-weight: bold;
-  cursor: pointer;
-  margin-bottom: 10px;
 }
 
 /* Card */

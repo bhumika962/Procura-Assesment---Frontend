@@ -76,3 +76,21 @@
   transform: scale(1.05);
   box-shadow: 0 5px 15px rgba(255, 118, 140, 0.3);
 }
+
+.back-btn {
+  margin-top: 5px;
+  background: #fff;
+  border: 2px solid #ff8fab;
+  color: #ff4d6d;
+  padding: 8px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+  text-align: center;
+  justify-content: center;
+}
+
+.back-btn:hover {
+  background: #ff8fab;
+  color: white;
+}

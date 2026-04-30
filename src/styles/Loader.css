@@ -1,0 +1,50 @@
+.loader-container {
+  height: 70vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Cake style loader*/
+.cake-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.layer {
+  width: 80px;
+  height: 12px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #ff8fab, #ffc0cb);
+  animation: bounce 0.8s infinite alternate;
+}
+
+.layer:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.layer:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes bounce {
+  from {
+    transform: translateY(0);
+    opacity: 0.7;
+  }
+  to {
+    transform: translateY(-10px);
+    opacity: 1;
+  }
+}
+
+/* Text */
+.loading-text {
+  margin-top: 15px;
+  font-size: 14px;
+  color: #ff4d6d;
+  font-weight: 500;
+}

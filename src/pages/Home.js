@@ -9,26 +9,35 @@ import { FaTrash } from "react-icons/fa";
 import { deleteProduct } from "../services/productService";
 import { FaBirthdayCake, FaPhoneAlt } from "react-icons/fa";
 import { MdCake } from "react-icons/md";
+import Footer from "../components/Footer";
+import Loader from "../components/Loader";
 
 export default function Home() {
   const [products, setProducts] = useState([]);
   const navigate = useNavigate();
   const [orders, setOrders] = useState([]);
+  const [loading, setLoading] = useState(true);
   
-  //Using Useeffect for fetching data 
+  //Using Useeffect for fetching data from backend 
   useEffect(() => {
   const fetchData = async () => {
+    try {
       const productData = await getProducts();
       const orderData = await getOrders();
 
       setProducts(productData || []);
       setOrders(orderData || []);
-    };
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setLoading(false); 
+    }
+  };
 
     fetchData();
   }, []);
 
-  //For Handling Delete operation
+  //For Handling Delete operation , deleting a prodcut 
   const handleDelete = async (id) => {
     const confirmDelete = window.confirm("Delete this product?");
     if (!confirmDelete) return;
@@ -44,10 +53,14 @@ export default function Home() {
     }
   };
 
+  //Loader 
+  if (loading) {
+  return <Loader />;
+}
+
   return (
     <div className="home">
       
-      {}
       <div className="navbar">
         <div className="left-icon">
           <MdCake className="nav-icon"
@@ -81,15 +94,15 @@ export default function Home() {
                 <div key={order.id} className="order-card">
                   <h4>{order.customerName}</h4>
                   <p>
-  <FaPhoneAlt style={{ marginRight: "6px" }} />
-  {order.phone}
-</p>
+                    <FaPhoneAlt style={{ marginRight: "6px" }} />
+                    {order.phone}
+                  </p>
 
                   <div className="order-products">
                     {order.products.map((p, index) => (
                       <p key={index}>
                         <FaBirthdayCake style={{ marginRight: "6px" }} />
-{p.productId || p.id} × {p.quantity}
+                        {p.productId || p.id} × {p.quantity}
                       </p>
                     ))}
                   </div>
@@ -123,6 +136,7 @@ export default function Home() {
         </div>
 
       </div>
+      <Footer />
     </div>
   );
 }
